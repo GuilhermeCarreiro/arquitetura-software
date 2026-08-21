@@ -1,0 +1,84 @@
+Exercicio 1 - Exploração em dupla
+Onde a entrada é convertida em uma chamada ao serviço e onde a resposta HTTP é formatada?
+- A entrada é convertida no arquivo apresentação.py na função "post_consulta" onde ocorre a chamada ao serviço "SolicitacaoAgendamento" e ocorre a formatação da resposta HTTP no retorno desta função em 
+return Resposta(201, {
+                "id": c.id,
+                "medico": c.medico.nome,
+                "paciente": c.paciente.nome,
+                "horario": str(c.horario),
+                "status": c.status,
+            })
+
+Qual regra impede o conflito de agenda? Que objeto do domínio ajuda a expressá-la?
+a regra que impede conflito ocorre em serviço.py no trecho:
+for existente in consultas_existentes:
+            if horario.conflita_com(existente.horario):
+                raise ConflitodeAgendaError(
+                    f"Dr(a). {medico.nome} já tem consulta das "
+                    f"{existente.horario.inicio.strftime('%H:%M')} às "
+                    f"{existente.horario.fim.strftime('%H:%M')}."
+                )
+
+O objeto de domínio horário é o que encapsula a regra através do trecho de código:
+def conflita_com(self, outro: Horario) -> bool:
+    return self.inicio < outro.fim and self.fim > outro.inicio
+
+Que dependência precisaria mudar para substituir o armazenamento em memória, e qual camada deveria permanecer estável?
+Dependência a mudar são as implementações concretas em repositorios.py: InMemoriaRepositorioConsulta, InMemoriaRepositorioPaciente, InMemoriaRepositorioMedico, trocar para algo como: PostgreSQLRepositorioConsulta
+a camada que permanece intacta seria a camada de negócios(servicos.py) permanece completamente estável, pois depende apenas das interfaces abstratas de domínio.py
+
+Exercicio 2 - Questões exploratórias:
+
+Qual parte recebe dados brutos e qual parte apresenta o resultado final?
+Recebe dados brutos: LeitorDeCurriculos (producer.py)
+
+converte cada item da lista de CURRICULOS_BRUTOS(main.py) em objeto de domínio
+def processar(self, _: Any) -> list[Curriculo]:
+    return [Curriculo(**d) for d in self._dados]
+
+Apresenta resultado final: RelatorioDeTriagem (Consumer)
+recebe a lista de ResultadoTriagem(domínio.py)
+
+Em que etapas itens deixam de seguir pelo pipe? Em que etapa eles são transformados sem descarte?
+DESCARTE (Testers) — itens saem do pipe:
+
+TRANSFORMAÇÃO SEM DESCARTE (Transformers) — itens continuam:
+
+Por que o ranking pertence ao fim do fluxo? Que efeito teria reorganizar filtros?
+
+Lógica sequencial correta:
+
+Validação → Normalização → Filtragem → Scoring → Ordenação
+Se calcular score antes de validar/filtrar: incluiria candidatos que depois seriam descartados (desperdício)
+Dados necessários:
+
+Score depende de habilidades serem normalizadas (lowercase)
+Depende de saber quem foi aprovado pelos filtros anteriores
+Responsabilidade única:
+
+Consumer ordena/apresenta, não filtra nem transforma
+
+A arquitetura em Pipes and Filters garante que cada filtro tem responsabilidade clara e dados fluem numa sequência lógica, maximizando clareza e eficiência.
+
+
+Exercício 3 - Questões exploratórias:
+
+Que contrato o núcleo conhece e quais detalhes ele deixa para os plugins?
+O núcleo conhece apenas o contrato com o sistema de faturamento, o restante das responsabilidade ficam todas com os plugins.
+
+Como a ordem por categoria afeta o total e a notificação?
+Ordem definida em CoreFaturamento.emitir():
+def emitir(self, fatura: Fatura) -> ResultadoEmissao:
+    resultado = ResultadoEmissao(valor_bruto=fatura.valor_bruto)
+    for categoria in self.ORDEM_CATEGORIAS:  # ["impostos", "frete", "notificacao"]
+        for plugin in self._registry.obter(categoria):
+            resultado = plugin.processar(fatura, resultado)
+    return resultado
+
+os impostos são calculados sobre o valor_bruto, outros sobre valor_bruto + frete, geraria inconsistência em outra ordem. Correto: Impostos → Frete → Notificação
+
+Quais regras contribuem para uma fatura de SP, uma de RJ e uma de valor alto? Onde a saída mostra isso?
+
+Cada plugin verifica seu contexto (estado, categoria, valor) e contribui só quando aplicável.
+impostos primeiro, depois frete (que depende do bruto), depois notificação (que usa o total final).
+
