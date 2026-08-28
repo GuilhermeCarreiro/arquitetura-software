@@ -1,0 +1,24 @@
+C:\Users\Nephew\arquitetura-software\laboratorios\plataforma-hospitalar\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+POST /elegibilidades
+HTTP 202
+Headers: {"location": "/elegibilidades/eb0ba2d0-a067-4bdb-aeef-6dfe43124184"}
+Body: {"protocolo": "eb0ba2d0-a067-4bdb-aeef-6dfe43124184", "situacao": "recebida", "criado_em": "2026-08-28T12:56:38.429448Z"}
+
+GET /elegibilidades/eb0ba2d0-a067-4bdb-aeef-6dfe43124184
+HTTP 200
+Body: {"protocolo": "eb0ba2d0-a067-4bdb-aeef-6dfe43124184", "situacao": "recebida", "criado_em": "2026-08-28T12:56:38.429448Z"}
+
+POST /elegibilidades (CPF ausente)
+HTTP 422
+Body: {
+  "codigo": "dados_invalidos",
+  "mensagem": "A requisição não atende ao contrato.",
+  "detalhes": [
+    {
+      "campo": "body.cpf",
+      "mensagem": "Field required",
+      "tipo": "missing"
+    }
+  ]
+}

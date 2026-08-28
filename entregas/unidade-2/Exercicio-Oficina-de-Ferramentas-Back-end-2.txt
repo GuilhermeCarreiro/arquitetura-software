@@ -1,0 +1,63 @@
+EVIDÊNCIAS E OBSERVAÇÕES — OFICINA DE FERRAMENTAS DE APIS
+
+ARTEFATOS
+
+spectral-valido.txt: lint do contrato explícito concluído sem erros.
+testes-contrato.txt: 7 passed e um warning de compatibilidade do Starlette/httpx.
+respostas-http.txt: respostas de POST 202, GET 200 e POST 422.
+bruno/: coleção derivada da importação de contratos/openapi.yaml, com as requisições do contrato e a chamada de erro.
+spectral-falha-deliberada.txt: falha esperada no contrato copiado, sem alteração de contratos/openapi.yaml.
+
+A oficina menciona seis testes, porém a versão atual do repositório contém sete testes em tests/test_api_contract.py, todos aprovados.
+
+FALHA DELIBERADA
+
+Foi copiado contratos/openapi.yaml para evidencias/openapi-experimento.yaml e alterado somente o exemplo de mídia do POST, de cpf: '12345678901' para cpf: '123'.
+
+O Spectral retornou código 1 com a mensagem:
+
+oas3-valid-media-example "cpf" property must match pattern "^\d{11}$"
+
+Essa falha é a evidência planejada do experimento: o documento inválido é detectado antes da chamada à API. Ela não é um defeito pendente do contrato original, que permanece válido.
+
+COMPARAÇÃO
+
+Contrato explícito
+
+`contratos/openapi.yaml` declara as operações, schemas, exemplos, status HTTP e o cabeçalho `Location`. O Spectral verifica regras estruturais e de estilo; os exemplos também são validados pelo teste de contrato.
+
+Contrato gerado
+
+`app.openapi()` é produzido pelos decorators FastAPI e pelos modelos Pydantic. Ele confirma as operações e gera schemas a partir da implementação. A comparação atual é parcial: os testes verificam as operações, os campos obrigatórios e descrição/cabeçalho do `202`, mas não fazem uma comparação profunda de todos os responses, exemplos, descrições e componentes.
+
+Uma diferença observável é que o OpenAPI gerado inclui `HTTPValidationError` e `ValidationError`, enquanto o contrato explícito documenta o erro normalizado `ErroAPI`. Os testes atuais não detectam essa diferença de componentes porque não comparam o documento inteiro.
+
+Execução
+
+A aplicação aceitou o pedido válido com `202`, criou um protocolo efêmero e retornou `Location`. O `GET` pelo caminho indicado recuperou a mesma representação com `200`. Ao omitir `cpf`, a aplicação retornou `422` com `codigo: dados_invalidos`, `campo: body.cpf` e detalhe estruturado.
+
+## Questões exploratórias
+
+1. O que `202` permite ao provedor mudar sem quebrar o consumidor?
+
+`202 Accepted` comunica que o pedido foi aceito, não que o processamento terminou. O provedor pode executar a elegibilidade de forma assíncrona, mudar o estado interno, acrescentar estados posteriores e alterar o momento ou a forma do processamento, desde que preserve o contrato da aceitação: status `202`, protocolo, `situacao` inicial e `Location`. O consumidor deve consultar o recurso indicado, em vez de esperar o resultado final no próprio POST.
+
+2. Por que `Location` é melhor que pedir ao consumidor para montar uma URL por convenção?
+
+`Location` entrega o identificador real e o caminho que o provedor escolheu para o recurso. Isso desacopla o consumidor de detalhes de roteamento, versionamento, prefixos e mudanças de topologia. O consumidor apenas segue a referência retornada, sem duplicar uma convenção que poderia ficar desatualizada.
+
+3. Qual divergência entre OpenAPI e aplicação os testes atuais ainda não detectam?
+
+A suíte não compara integralmente o contrato explícito com `app.openapi()`. Ela não detecta, por exemplo, a diferença de componentes gerados (`HTTPValidationError` e `ValidationError`) nem divergências em todos os exemplos, descrições, schemas de respostas e detalhes do `422`/`404`. Ela confirma apenas uma fatia do acordo: operações, campos obrigatórios e parte do `202`.
+
+4. Quando uma chave de idempotência passaria a ser necessária?
+
+Quando o consumidor puder repetir o mesmo POST por timeout, retry automático ou falha de rede e o pedido não puder ser criado duas vezes. Uma chave de idempotência permitiria ao provedor reconhecer a repetição e devolver o mesmo protocolo ou resultado. No experimento didático atual, ela não é necessária porque não há retry distribuído nem persistência, mas seria importante em produção para uma operação de criação com efeitos não duplicáveis.
+
+5. Que parte do experimento deixaria de funcionar com duas instâncias e memória separada?
+
+O fluxo `POST` seguido de `GET` poderia falhar se cada requisição chegasse a uma instância diferente: o protocolo seria criado no dicionário de uma instância e não existiria no dicionário da outra, produzindo `404`. Reinício ou escala horizontal também perde os dados. Para duas instâncias, seria necessário armazenamento compartilhado e durável, além de considerar consistência, expiração e idempotência.
+
+Observação de execução
+
+A captura foi feita com `TestClient`, que exercita a aplicação sem depender de um servidor Uvicorn persistente. O armazenamento da API é somente em memória, conforme declarado no contrato e na oficina.
