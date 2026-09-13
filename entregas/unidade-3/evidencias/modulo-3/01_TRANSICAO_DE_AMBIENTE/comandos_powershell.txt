@@ -1,0 +1,169 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml config --quiet
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml config --services
+db_elegibilidade
+db_exames
+elegibilidade
+exames
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml up -d
+[+] Building 40.0s (24/24) FINISHED
+ => [internal] load local bake definitions                                                                                           0.0s
+ => => reading from stdin 2.65kB                                                                                                     0.0s
+ => [db_elegibilidade internal] load build definition from Dockerfile                                                                0.1s
+ => => transferring dockerfile: 131B                                                                                                 0.0s
+ => [exames internal] load build definition from Dockerfile                                                                          0.1s
+ => => transferring dockerfile: 244B                                                                                                 0.0s
+ => [exames internal] load metadata for docker.io/library/python:3.12-slim                                                           2.4s
+ => [db_elegibilidade internal] load metadata for docker.io/library/postgres:16-alpine                                               2.4s
+ => [exames internal] load .dockerignore                                                                                             0.0s
+ => => transferring context: 2B                                                                                                      0.0s
+ => [db_exames internal] load build context                                                                                          0.1s
+ => => transferring context: 1.18kB                                                                                                  0.0s
+ => [db_exames 1/2] FROM docker.io/library/postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20  12.6s
+ => => resolve docker.io/library/postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685          0.1s
+ => => sha256:7f5de3d007ea9f97ec15035895530645872a535f345506bb17ad38efc413400e 185B / 185B                                           0.2s
+ => => sha256:27d0ba4f668a96dc27fea9613c004f65333ea801c9167a22608fe3cba3addc68 169B / 169B                                           0.3s
+ => => sha256:48d0d8b0e1367d12c7dd8a158200fc75f027c2f9dbdb2ceb8c03c05be1fa320e 129B / 129B                                           0.2s
+ => => sha256:b053c4426c4a82490db4a3e528741c36e2bc8017df76768fa1a8da6c248f02e7 6.11kB / 6.11kB                                       0.2s
+ => => sha256:8225e2970a7f9bfb1668ae9f029656c885111f5f003d2430191edb21e645cd4e 9.67kB / 9.67kB                                       0.2s
+ => => sha256:f0e7204f9584400d487e3d45cb430afd4cfb2e83bb70acbd34af2753d34d1f7a 111.29MB / 111.29MB                                   7.0s
+ => => sha256:be6f407f5414062be7528b85a4487fdaae45c7a7fb65ea10dd9bb47d4d35d295 116B / 116B                                           0.4s
+ => => sha256:5e81018bec01adc3e07f4b24c838cb749d9b69d003b3b695b15cb85112d278b2 172B / 172B                                           0.3s
+ => => sha256:6a47e1b9b2546e928c77b694492e3df726859a4219d8eca0f2e729a93a4fe5b8 969B / 969B                                           0.2s
+ => => sha256:19a2a5ab27c1666d2cdce3d670d68426daddcdeb4499648b939523925ae54d47 900.25kB / 900.25kB                                   0.4s
+ => => sha256:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4 3.85MB / 3.85MB                                       0.8s
+ => => extracting sha256:55afa1ecc21d2bb5e5045f32dafee56272ffd89860bac26f6c32123439af26a4                                            0.5s
+ => => extracting sha256:6a47e1b9b2546e928c77b694492e3df726859a4219d8eca0f2e729a93a4fe5b8                                            0.1s
+ => => extracting sha256:19a2a5ab27c1666d2cdce3d670d68426daddcdeb4499648b939523925ae54d47                                            0.1s
+ => => extracting sha256:5e81018bec01adc3e07f4b24c838cb749d9b69d003b3b695b15cb85112d278b2                                            0.1s
+ => => extracting sha256:be6f407f5414062be7528b85a4487fdaae45c7a7fb65ea10dd9bb47d4d35d295                                            0.1s
+ => => extracting sha256:f0e7204f9584400d487e3d45cb430afd4cfb2e83bb70acbd34af2753d34d1f7a                                            3.6s
+ => => extracting sha256:8225e2970a7f9bfb1668ae9f029656c885111f5f003d2430191edb21e645cd4e                                            0.0s
+ => => extracting sha256:48d0d8b0e1367d12c7dd8a158200fc75f027c2f9dbdb2ceb8c03c05be1fa320e                                            0.0s
+ => => extracting sha256:27d0ba4f668a96dc27fea9613c004f65333ea801c9167a22608fe3cba3addc68                                            0.0s
+ => => extracting sha256:b053c4426c4a82490db4a3e528741c36e2bc8017df76768fa1a8da6c248f02e7                                            0.0s
+ => => extracting sha256:7f5de3d007ea9f97ec15035895530645872a535f345506bb17ad38efc413400e                                            0.0s
+ => [elegibilidade 1/6] FROM docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e1  9.7s
+ => => resolve docker.io/library/python:3.12-slim@sha256:78387bc3881b8273120a12ebe6c1ab22b018ccc2c9adf565ae1ac9b536e184ea            0.1s
+ => => sha256:56235e4245636e401a28cf88944d543b29ee028ae3b6c27e03d6b43e7b4eac5f 249B / 249B                                           0.3s
+ => => sha256:1560cfed01dc4c72c07f789d860078d74466a1f9a26b33a2e35d887b5f90dd3f 12.12MB / 12.12MB                                     2.2s
+ => => sha256:dbd0b7849e6c06b61e1fa6b7ffe053f246ce0075890620e3db64b47bb662433a 4.27MB / 4.27MB                                       1.5s
+ => => sha256:6310eb16bf4251731feab01e8f633bf5e2d75a657ccad97f420b1f83cce457be 29.79MB / 29.79MB                                     4.4s
+ => => extracting sha256:6310eb16bf4251731feab01e8f633bf5e2d75a657ccad97f420b1f83cce457be                                            3.1s
+ => => extracting sha256:dbd0b7849e6c06b61e1fa6b7ffe053f246ce0075890620e3db64b47bb662433a                                            0.7s
+ => => extracting sha256:1560cfed01dc4c72c07f789d860078d74466a1f9a26b33a2e35d887b5f90dd3f                                            1.1s
+ => => extracting sha256:56235e4245636e401a28cf88944d543b29ee028ae3b6c27e03d6b43e7b4eac5f                                            0.0s
+ => [elegibilidade internal] load build context                                                                                      0.2s
+ => => transferring context: 32.75kB                                                                                                 0.1s
+ => [exames 2/6] WORKDIR /app                                                                                                        0.5s
+ => [exames 3/6] COPY pyproject.toml README.md ./                                                                                    0.1s
+ => [exames 4/6] COPY src ./src                                                                                                      0.1s
+ => [exames 5/6] RUN python -m pip install --no-cache-dir .                                                                         18.5s
+ => [db_elegibilidade 2/2] COPY infra/postgres/init.sql /docker-entrypoint-initdb.d/init.sql                                         0.3s
+ => [db_exames] exporting to image                                                                                                   0.5s
+ => => exporting layers                                                                                                              0.1s
+ => => exporting manifest sha256:685a716d77dd92eaa75cb04dad4449f8887579986599cb8676cee3e32ae4c3fa                                    0.0s
+ => => exporting config sha256:6486e88cf0c38889d3fad750e1cd33598e1fbe41fe921b75064df31820e89c78                                      0.0s
+ => => exporting attestation manifest sha256:59cc1a5ec2168020f14caa676d30c7869796046c269ec8eea5288160ed5aba63                        0.1s
+ => => exporting manifest list sha256:75e9520ca4998756f290680261ae9e32ceddcc593e579f008f7f076e44ad50af                               0.0s
+ => => naming to docker.io/library/infra-db_exames:latest                                                                            0.0s
+ => => unpacking to docker.io/library/infra-db_exames:latest                                                                         0.1s
+ => [db_elegibilidade] exporting to image                                                                                            0.5s
+ => => exporting layers                                                                                                              0.1s
+ => => exporting manifest sha256:493f8152ba88308a63e21bc8717df9f4c6f5b1b8883d314b484c046ddc449c3a                                    0.0s
+ => => exporting config sha256:efcbd8a5abf60f68f3c09cd676029292f66de583d66b63e67e7e4f241fb8e076                                      0.0s
+ => => exporting attestation manifest sha256:c8782a923f81b0ca30d62b045271355054c3b0f22b9f9e286effc8eb23b77e92                        0.1s
+ => => exporting manifest list sha256:ec94f4874f6b5abbd63cf972a0fbfe4d27da2689008e1d177e77b8a8c4d2a27a                               0.0s
+ => => naming to docker.io/library/infra-db_elegibilidade:latest                                                                     0.0s
+ => => unpacking to docker.io/library/infra-db_elegibilidade:latest                                                                  0.1s
+ => [db_elegibilidade] resolving provenance for metadata file                                                                        0.0s
+ => [db_exames] resolving provenance for metadata file                                                                               0.0s
+ => [elegibilidade 6/6] RUN useradd --create-home --uid 10001 app                                                                    0.4s
+ => [exames] exporting to image                                                                                                      6.4s
+ => => exporting layers                                                                                                              3.7s
+ => => exporting manifest sha256:eb98a6ca23284f4408293fe25fefe6f195acfb049743e377712da75f30c31224                                    0.0s
+ => => exporting config sha256:520cf4a0adbbe00b96052f4c2b3af7c639ac629d222745f8d0fb958b181429f0                                      0.0s
+ => => exporting attestation manifest sha256:a637f9f549de66b7139e578765e34a95de0a0f305191df089b7ae49c3c1adece                        0.1s
+ => => exporting manifest list sha256:7e5ee5e204fd411a4839430bbbd8df4eaa300d9c6babea0caf2f121a53283532                               0.0s
+ => => naming to docker.io/library/infra-exames:latest                                                                               0.0s
+ => => unpacking to docker.io/library/infra-exames:latest                                                                            2.5s
+ => [elegibilidade] exporting to image                                                                                               6.4s
+ => => exporting layers                                                                                                              3.7s
+ => => exporting manifest sha256:ceac1a37bbf13a05c35b646e335cc3ed2419badbad92e9fed96f2b71f96f08fe                                    0.0s
+ => => exporting config sha256:f510f643acf8dc853d0aafc8c450962bdc3e86a6300da0ffa91b0e50c85f2e78                                      0.0s
+ => => exporting attestation manifest sha256:20d4ee1a8310aeddb4ab30765eae91501d897c3c152beb2d11c54264b8686cc1                        0.1s
+ => => exporting manifest list sha256:b600d92297c94b51d15b9c41c19a4aba24a0d02ebf7bf339c62fa7b34ac399f9                               0.0s
+ => => naming to docker.io/library/infra-elegibilidade:latest                                                                        0.0s
+ => => unpacking to docker.io/library/infra-elegibilidade:latest                                                                     2.5s
+ => [exames] resolving provenance for metadata file                                                                                  0.2s
+ => [elegibilidade] resolving provenance for metadata file                                                                           0.0s
+[+] Running 13/13
+ ✔ infra-db_elegibilidade              Built                                                                                         0.0s
+ ✔ infra-elegibilidade                 Built                                                                                         0.0s
+ ✔ infra-db_exames                     Built                                                                                         0.0s
+ ✔ infra-exames                        Built                                                                                         0.0s
+ ✔ Network infra_elegibilidade-db-net  Created                                                                                       0.1s
+ ✔ Network infra_exames-db-net         Created                                                                                       0.1s
+ ✔ Network infra_application-net       Created                                                                                       0.1s
+ ✔ Volume "infra_exames_data"          Created                                                                                       0.0s
+ ✔ Volume "infra_elegibilidade_data"   Created                                                                                       0.1s
+ ✔ Container infra-db_exames-1         Healthy                                                                                       7.8s
+ ✔ Container infra-db_elegibilidade-1  Healthy                                                                                       6.9s
+ ✔ Container infra-elegibilidade-1     Healthy                                                                                       9.2s
+ ✔ Container infra-exames-1            Started                                                                                       9.2s
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml ps
+NAME                       IMAGE                    COMMAND                  SERVICE            CREATED          STATUS                    PORTS
+infra-db_elegibilidade-1   infra-db_elegibilidade   "docker-entrypoint.s…"   db_elegibilidade   53 seconds ago   Up 52 seconds (healthy)  
+infra-db_exames-1          infra-db_exames          "docker-entrypoint.s…"   db_exames          53 seconds ago   Up 52 seconds (healthy)  
+infra-elegibilidade-1      infra-elegibilidade      "python -m uvicorn h…"   elegibilidade      53 seconds ago   Up 46 seconds (healthy)   0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
+infra-exames-1             infra-exames             "python -m uvicorn h…"   exames             52 seconds ago   Up 44 seconds (healthy)   0.0.0.0:8002->8000/tcp, [::]:8002->8000/tcp
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml stop elegibilidade
+[+] Stopping 1/1
+ ✔ Container infra-elegibilidade-1  Stopped                                                                                          0.0s
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml ps
+NAME                       IMAGE                    COMMAND                  SERVICE            CREATED         STATUS                   PORTS
+infra-db_elegibilidade-1   infra-db_elegibilidade   "docker-entrypoint.s…"   db_elegibilidade   2 minutes ago   Up 2 minutes (healthy)
+infra-db_exames-1          infra-db_exames          "docker-entrypoint.s…"   db_exames          2 minutes ago   Up 2 minutes (healthy)
+infra-exames-1             infra-exames             "python -m uvicorn h…"   exames             2 minutes ago   Up 2 minutes (healthy)   0.0.0.0:8002->8000/tcp, [::]:8002->8000/tcp
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml up -d --wait
+[+] Running 4/4
+ ✔ Container infra-db_exames-1         Healthy                                                                                       4.0s
+ ✔ Container infra-db_elegibilidade-1  Healthy                                                                                       4.0s
+ ✔ Container infra-exames-1            Healthy                                                                                       4.0s
+ ✔ Container infra-elegibilidade-1     Healthy                                                                                       3.5s
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml ps
+NAME                       IMAGE                    COMMAND                  SERVICE            CREATED          STATUS                    PORTS
+infra-db_elegibilidade-1   infra-db_elegibilidade   "docker-entrypoint.s…"   db_elegibilidade   12 minutes ago   Up 12 minutes (healthy)  
+infra-db_exames-1          infra-db_exames          "docker-entrypoint.s…"   db_exames          12 minutes ago   Up 12 minutes (healthy)  
+infra-elegibilidade-1      infra-elegibilidade      "python -m uvicorn h…"   elegibilidade      12 minutes ago   Up 44 seconds (healthy)   0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp
+infra-exames-1             infra-exames             "python -m uvicorn h…"   exames             12 minutes ago   Up 12 minutes (healthy)   0.0.0.0:8002->8000/tcp, [::]:8002->8000/tcp
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> curl.exe -i http://localhost:8001/health
+HTTP/1.1 200 OK
+date: Mon, 07 Sep 2026 20:48:18 GMT
+server: uvicorn
+content-length: 41
+content-type: application/json
+
+{"status":"ok","servico":"elegibilidade"}
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> curl.exe -i http://localhost:8002/health
+HTTP/1.1 200 OK
+date: Mon, 07 Sep 2026 20:48:24 GMT
+server: uvicorn
+content-length: 34
+content-type: application/json
+
+{"status":"ok","servico":"exames"}
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra> docker compose -f compose.servicos.yml down -v
+[+] Running 9/9
+ ✔ Container infra-exames-1            Removed                                                                                       0.8s
+ ✔ Container infra-db_exames-1         Removed                                                                                       0.7s
+ ✔ Container infra-elegibilidade-1     Removed                                                                                       1.2s
+ ✔ Container infra-db_elegibilidade-1  Removed                                                                                       0.4s
+ ✔ Volume infra_exames_data            Removed                                                                                       0.2s
+ ✔ Network infra_exames-db-net         Removed                                                                                       0.2s
+ ✔ Volume infra_elegibilidade_data     Removed                                                                                       0.3s
+ ✔ Network infra_application-net       Removed                                                                                       0.6s
+ ✔ Network infra_elegibilidade-db-net  Removed                                                                                       0.7s
+PS D:\LEONARDO\PUC MG\Disciplinas\Arquitetura de Backend\Projeto\arquitetura-software\laboratorios\plataforma-hospitalar\infra>
